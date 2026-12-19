@@ -1,0 +1,4 @@
+# Only Day2.py and Matrices_as_model.py need third-party packages.
+numpy
+pandas
+matplotlib
