@@ -1,0 +1,213 @@
+[
+  {
+    "id": "S1",
+    "name": "net sales",
+    "aliases": [
+      "net sales",
+      "net revenue",
+      "revenue",
+      "money kept",
+      "take home sales",
+      "money did we keep",
+      "money did the canteen keep",
+      "did we earn",
+      "did the canteen earn",
+      "sales",
+      "income",
+      "earnings",
+      "total collection",
+      "earned",
+      "net amount",
+      "take home",
+      "made",
+      "did we make",
+      "did the canteen make",
+      "sell",
+      "made in sales",
+      "collections",
+      "busiest sales day"
+    ],
+    "rule": "Only paid orders contribute to net sales. Fully refunded and cancelled orders contribute nothing.",
+    "operation": "sum",
+    "statuses": [
+      "paid"
+    ]
+  },
+  {
+    "id": "S2",
+    "name": "gross sales",
+    "aliases": [
+      "gross sales",
+      "gross revenue",
+      "sales before refunds",
+      "gross",
+      "before refunds",
+      "initial sales",
+      "gross collection"
+    ],
+    "rule": "Gross sales measure money initially collected. Include paid and fully refunded orders. Exclude cancellations.",
+    "operation": "sum",
+    "statuses": [
+      "paid",
+      "refunded"
+    ]
+  },
+  {
+    "id": "S3",
+    "name": "refund amount",
+    "aliases": [
+      "refund amount",
+      "refund total",
+      "total refunds",
+      "money refunded",
+      "refunds",
+      "refunded amount",
+      "did we refund",
+      "was refunded",
+      "refund",
+      "refunded",
+      "money returned",
+      "issued in refunds",
+      "returned amount"
+    ],
+    "rule": "The refund amount is the original value of fully refunded orders. This example has no partial refunds.",
+    "operation": "sum",
+    "statuses": [
+      "refunded"
+    ]
+  },
+  {
+    "id": "S4",
+    "name": "paid orders",
+    "aliases": [
+      "paid orders",
+      "orders were paid",
+      "orders that were paid",
+      "paid order count",
+      "paid transactions",
+      "successful orders",
+      "orders paid",
+      "completed orders",
+      "paid count",
+      "orders were successful",
+      "orders were completed"
+    ],
+    "rule": "Count orders whose final status is paid. One row represents one order.",
+    "operation": "count",
+    "statuses": [
+      "paid"
+    ]
+  },
+  {
+    "id": "S5",
+    "name": "placed orders",
+    "aliases": [
+      "placed orders",
+      "orders placed",
+      "orders were placed",
+      "total orders",
+      "order count",
+      "orders",
+      "order",
+      "transactions",
+      "orders received",
+      "order volume",
+      "orders did we get",
+      "all orders"
+    ],
+    "rule": "Count every order placed, including paid, refunded and cancelled orders.",
+    "operation": "count",
+    "statuses": [
+      "paid",
+      "refunded",
+      "cancelled"
+    ]
+  },
+  {
+    "id": "S6",
+    "name": "cancelled orders",
+    "aliases": [
+      "cancelled orders",
+      "canceled orders",
+      "cancellations",
+      "orders were cancelled",
+      "orders were canceled",
+      "cancelled",
+      "canceled",
+      "orders got cancelled"
+    ],
+    "rule": "Count orders cancelled before the customer paid. Their value is excluded from sales.",
+    "operation": "count",
+    "statuses": [
+      "cancelled"
+    ]
+  },
+  {
+    "id": "S7",
+    "name": "average order value",
+    "aliases": [
+      "average order value",
+      "average order",
+      "average paid order",
+      "average bill",
+      "average ticket",
+      "average spend",
+      "average sale",
+      "average sales per order",
+      "average paid order value",
+      "aov",
+      "average amount per order",
+      "average price per order"
+    ],
+    "rule": "Divide net sales by the number of paid orders. Skip refunded and cancelled orders.",
+    "operation": "avg",
+    "statuses": [
+      "paid"
+    ]
+  },
+  {
+    "id": "S8",
+    "name": "refunded orders",
+    "aliases": [
+      "refunded orders",
+      "refund count",
+      "orders refunded",
+      "orders were refunded",
+      "how many refunds",
+      "number of refunds",
+      "orders got refunded"
+    ],
+    "rule": "Count the orders that were fully refunded. Every order has one final status.",
+    "operation": "count",
+    "statuses": [
+      "refunded"
+    ]
+  },
+  {
+    "id": "S9",
+    "name": "most popular item",
+    "aliases": [
+      "most popular item",
+      "best selling item",
+      "best seller",
+      "most sold item",
+      "top item",
+      "popular item",
+      "item sold the most",
+      "top selling item",
+      "best selling food",
+      "most ordered item",
+      "top dish",
+      "which item sold most",
+      "bestseller",
+      "most popular",
+      "most popular food",
+      "most popular dish"
+    ],
+    "rule": "Count paid orders for each item. Show every item tied for the highest count.",
+    "operation": "top",
+    "statuses": [
+      "paid"
+    ]
+  }
+]

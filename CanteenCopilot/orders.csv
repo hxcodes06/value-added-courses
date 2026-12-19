@@ -1,0 +1,25 @@
+order_id,day,item,status,amount_inr
+M01,Monday,Lunch combo,paid,100
+M02,Monday,Tea,paid,20
+M03,Monday,Fried rice,paid,80
+M04,Monday,Fried rice,paid,80
+M05,Monday,Juice,cancelled,40
+TU01,Tuesday,Lunch combo,paid,100
+TU02,Tuesday,Dosa,paid,70
+TU03,Tuesday,Sandwich,paid,60
+TU04,Tuesday,Lunch combo,paid,100
+TU05,Tuesday,Tea,refunded,20
+W01,Wednesday,Lunch combo,paid,100
+W02,Wednesday,Fried rice,paid,80
+W03,Wednesday,Fried rice,paid,80
+W04,Wednesday,Lunch combo,paid,100
+W05,Wednesday,Sandwich,paid,60
+W06,Wednesday,Tea,cancelled,20
+T01,Thursday,Dosa,paid,70
+T02,Thursday,Tea,paid,20
+T03,Thursday,Sandwich,refunded,60
+T04,Thursday,Lunch combo,paid,100
+F01,Friday,Lunch combo,paid,100
+F02,Friday,Fried rice,paid,80
+F03,Friday,Sandwich,refunded,60
+F04,Friday,Juice,cancelled,40

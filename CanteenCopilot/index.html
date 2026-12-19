@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Canteen Copilot</title>
+<link rel="icon" href="data:,"><link rel="stylesheet" href="/style.css">
+<script defer src="/app.js"></script>
+</head>
+<body>
+<header><div class="wrap nav">
+ <div class="logo"><svg viewBox="0 0 40 40" role="img" aria-label="Serving tray"><rect width="40" height="40" rx="12" fill="#f9a752"/><path d="M7 27h26M9 23a11 11 0 0 1 22 0Zm11-11V9m-2 0h4" fill="none" stroke="#142f26" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>Canteen Copilot</div>
+ <div class="actions"><button id="ai" aria-haspopup="dialog"><span class="dot"></span><span id="engine">Local SQL</span></button>
+ <button id="import" class="border"><svg viewBox="0 0 24 24"><path d="M12 15V3m-5 5 5-5 5 5M4 14v6h16v-6"/></svg>Import CSV</button>
+ <input type="file" accept=".csv,text/csv" hidden id="csv"></div>
+</div></header>
+<main class="wrap">
+ <div class="intro">
+ <div class="over" id="fileInfo">SAMPLE WEEK</div>
+ <h1>Ask about your canteen.</h1>
+ <form id="ask">
+ <svg viewBox="0 0 24 24" class="search"><circle cx="10.5" cy="10.5" r="7"/><path d="m16 16 5 5"/></svg>
+ <input id="question" maxlength="300" aria-label="Canteen question" value="What were Friday’s net sales?" placeholder="Ask about sales, refunds or orders…" required autocomplete="off">
+ <button type="submit" id="send" aria-label="Ask"><span>Ask</span><svg viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></svg></button>
+ </form>
+ <div id="ideas"></div>
+ <div id="notice" hidden role="alert"></div>
+ </div>
+ <section id="results" aria-label="Canteen analysis" hidden>
+ <div class="panels">
+  <article class="answer">
+   <div class="line"><div class="over" id="metric"></div><span id="period"></span></div>
+   <h2 id="amount" aria-live="polite"></h2>
+   <p id="reason"></p>
+   <div class="source"><button id="details" aria-haspopup="dialog"><svg viewBox="0 0 24 24"><path d="M5 3h10l4 4v14H5zM14 3v5h5M9 12h6m-6 4h6"/></svg><span id="citation"></span><span>↗</span></button></div>
+  </article>
+  <article class="chart">
+   <div class="line"><h3 id="chartTitle"></h3><button id="week">Full week</button></div>
+   <div id="bars" role="group" aria-label="Select a day"></div>
+  </article>
+ </div>
+ <section class="tableBox">
+  <div class="line tools">
+   <div class="tblTitle"><h3>Order details</h3><span id="nRows"></span></div>
+   <div class="actions">
+    <select id="scope" aria-label="Show orders"><option value="period">Selected period</option><option value="included">Included only</option><option value="all">All orders</option></select>
+    <button id="save" class="border"><svg viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v5h16v-5"/></svg>Export CSV</button>
+   </div>
+  </div>
+  <div class="scroll"><table><thead><tr><th>Order</th><th>Day</th><th>Item</th><th>Status</th><th class="num">Amount</th><th>In result</th></tr></thead><tbody id="orders"></tbody></table></div>
+  <div class="line foot"><span id="pageInfo"></span><div><button id="back">← Previous</button><button id="next">Next →</button></div></div>
+ </section>
+ </section>
+ <footer><span id="caption">Sample data · One order per row · Amounts in INR</span><button id="reset" hidden>Restore sample data</button><button id="print">Print report</button></footer>
+</main>
+<dialog id="drawer">
+ <div class="line"><h3>How the answer was calculated</h3><button class="close" aria-label="Close">×</button></div>
+ <div id="trace"></div>
+</dialog>
+<dialog id="settings">
+ <div class="line"><h3>Answer mode</h3><button class="close" aria-label="Close">×</button></div>
+ <p>Local SQL calculates the results from your CSV and the canteen handbook. It works offline.</p>
+ <p>For AI explanations, install <a href="https://ollama.com/download" target="_blank" rel="noreferrer">Ollama</a> and run this command once in a terminal.</p>
+ <pre>ollama pull qwen3:1.7b</pre>
+ <p>Only your question, the selected rule and the calculation summary go to the local model.</p>
+ <p id="modelStatus" role="status"></p><div class="actions"><button id="off" class="border">Use local SQL</button><button class="solid" id="connect">Connect to Ollama</button></div>
+</dialog>
+</body></html>
